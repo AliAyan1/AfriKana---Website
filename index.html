@@ -31,21 +31,23 @@ h2{font-size:clamp(34px,5vw,60px)}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,color .35s,box-shadow .35s;color:#fff}
-header .wrap{display:flex;align-items:center;gap:16px;height:72px}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:76px;max-width:1440px}
 header.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-#hlogo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-decoration:none;flex:none}
+#hlogo{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 #hlogo img{height:30px;width:auto}
 #hlogo .w{display:block}#hlogo .b{display:none}
 header.solid #hlogo .w{display:none}header.solid #hlogo .b{display:block}
-#hlogo span{font:600 11px Inter,sans-serif;letter-spacing:.08em;opacity:.8}
-nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+#hlogo span{font:600 10px Inter,sans-serif;letter-spacing:.24em;opacity:.8}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+nav.nl{grid-column:1;grid-row:1;justify-self:start}
+nav.nr{grid-column:3;grid-row:1;justify-self:end;gap:12px}
 nav a{text-decoration:none}
 nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
 nav .btn{min-height:40px;padding:0 18px}
 header:not(.solid) nav .btn{border-color:#fff}
 header.solid nav .btn.alt{color:var(--ink);border-color:var(--ink)}
 header nav .btn.fill{background:var(--or);border-color:var(--or);color:#fff}
-@media(max-width:760px){nav a:not(.btn){display:none}#hlogo img{height:24px}}
+@media(max-width:760px){nav.nl{display:none}header .wrap{grid-template-columns:auto 1fr}#hlogo{grid-column:1;align-items:flex-start}nav.nr{grid-column:2}#hlogo img{height:24px}}
 @media(max-width:420px){nav .btn.alt{display:none}}
 
 /* intro */
@@ -186,8 +188,10 @@ footer address{font-style:normal;opacity:.85;line-height:1.6}
 <header id="top">
   <div class="wrap">
     <a id="hlogo" href="#film" aria-label="Afrikana Rushden Lakes home"><img class="b" src="media/logo-black.svg" alt="Afrikana Peri Kitchen &amp; Grill"><span>RUSHDEN LAKES</span></a>
-    <nav>
+    <nav class="nl" aria-label="Sections">
       <a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+    </nav>
+    <nav class="nr" aria-label="Booking">
       <a class="btn alt" href="https://www.afrikanakitchen.com/locations/rushden-lakes" target="_blank" rel="noopener">More info</a>
       <a class="btn fill" href="https://www.afrikanakitchen.com/bookings/rushden-lakes" target="_blank" rel="noopener">Book a table</a>
     </nav>
